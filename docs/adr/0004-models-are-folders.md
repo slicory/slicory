@@ -25,7 +25,9 @@ film.
   Every file and folder below it belongs to that model.
 - Folders between a library root and a model are **categories**. They
   carry no data of their own beyond their name and position.
-- Slicory places a small marker file (`.slicory`) in each model folder.
+- In S3 libraries, folders are key prefixes; the same rules apply.
+- Slicory places a small marker file (`.slicory`, an object of that name
+  in S3) in each model folder.
   It holds the model's ID, so a model keeps its identity and history when
   its folder is renamed or moved within the library.
 - If two folders carry the same model ID (a copied model folder), the one
