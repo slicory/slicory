@@ -15,3 +15,8 @@ update the guide.
 | 0002 | [Library folders as the source of truth](0002-library-folders-as-source-of-truth.md) | Proposed |
 | 0003 | [Internal versioning](0003-internal-versioning.md)                     | Proposed |
 | 0004 | [Models are folders](0004-models-are-folders.md)                       | Proposed |
+| 0005 | [Client-server model](0005-client-server-model.md)                     | Proposed |
+| 0006 | [NestJS as backend framework](0006-nestjs-as-backend-framework.md)     | Proposed |
+| 0007 | [Angular as client framework](0007-angular-as-client-framework.md)     | Proposed |
+| 0008 | [PostgreSQL as database](0008-postgresql-as-database.md)               | Proposed |
+| 0009 | [Drizzle for data access](0009-drizzle-for-data-access.md)             | Proposed |
