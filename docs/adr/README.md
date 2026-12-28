@@ -23,3 +23,12 @@ update the guide.
 | 0010 | [Monorepo with shared domain code](0010-monorepo-with-shared-domain-code.md) | Proposed |
 | 0011 | [Slice client and server by domain](0011-domain-slicing.md)           | Proposed |
 | 0012 | [Read-only libraries](0012-read-only-libraries.md)                     | Proposed |
+| 0013 | [Layers within a domain](0013-layers-within-a-domain.md)               | Proposed |
+| 0014 | [API protocol with shared Zod schemas](0014-api-protocol-with-shared-zod-schemas.md) | Proposed |
+| 0015 | [In-process events between domains](0015-in-process-events-between-domains.md) | Proposed |
+| 0016 | [Local user accounts](0016-local-user-accounts.md)                     | Proposed |
+| 0017 | [Hosting and hostnames](0017-hosting-and-hostnames.md)                 | Proposed |
+| 0018 | [Sessions in PostgreSQL](0018-sessions-in-postgresql.md)               | Proposed |
+| 0019 | [Authorization](0019-authorization.md)                                 | Proposed |
+| 0020 | [Tests with Vitest and Playwright](0020-tests-with-vitest-and-playwright.md) | Proposed |
+| 0021 | [Architecture tests with Sheriff and ArchUnitTS](0021-architecture-tests-with-sheriff-and-archunitts.md) | Proposed |
