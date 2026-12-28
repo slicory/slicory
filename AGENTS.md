@@ -11,8 +11,16 @@ Binding architecture rules live in `docs/`, the reasoning behind them in
 [docs/adr/](docs/adr/README.md). Before changing code, read the guides that match
 your task, and only those:
 
+- **Any change to app or library code** (domains, folders, imports):
+  [architecture-boundaries.md](docs/architecture-boundaries.md)
 - **Writing or changing code**:
   [coding-guidelines.md](docs/coding-guidelines.md)
+- **Schema, queries, PostgreSQL, migrations**:
+  [architecture-persistence.md](docs/architecture-persistence.md)
+- **Libraries, scans, blob store, versions, file access**:
+  [architecture-storage.md](docs/architecture-storage.md)
+- **Angular code in the client**:
+  [architecture-angular.md](docs/architecture-angular.md)
 - **Working in a domain** (its terms, rules and data): its doc in
   [docs/domains/](docs/domains/README.md), if there is one
 - **Building or changing a screen**: its spec in
