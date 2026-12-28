@@ -47,8 +47,8 @@ _(derived from [ADR-0003](adr/0003-internal-versioning.md))_
 - History is kept per variant, not per model. Versions are immutable.
 - Compare files by hash. Size and modification time (on S3: size and ETag)
   only decide whether hashing is needed.
-- Create an automatic version only after the changes to a variant have
-  settled.
+- Create an automatic version whenever changes to a variant are found; don't
+  try to group changes that belong together.
 - Before restoring a version, save the current state as a version.
 - Keep the history of a variant that was deleted from its library.
 

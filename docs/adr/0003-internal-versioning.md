@@ -37,10 +37,10 @@ contents.
   they are.
 - When a variant is indexed for the first time, its current files become
   **version 1**, and their contents are copied into the blob store.
-- A new version is created **automatically** when the files of a variant
-  have changed and the changes have settled for a short time, so that one
-  save in a tool that writes several files yields one version. Users can
-  also create a version **manually** and give it a name or a note.
+- A new version is created **automatically** when Slicory finds that
+  the files of a variant have changed. It holds the state found at that
+  moment; Slicory does not try to recognize which changes belong together.
+  Users can also create a version **manually** and give it a name or a note.
 - Files are compared by hash. Size and modification time (on S3: size and
   ETag) serve only as a quick check whether hashing is needed.
 - **Restoring** a version writes its files back into the library. The
