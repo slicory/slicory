@@ -12,17 +12,26 @@ Binding architecture rules live in `docs/`, the reasoning behind them in
 your task, and only those:
 
 - **Any change to app or library code** (domains, folders, imports):
-  [architecture-boundaries.md](docs/architecture-boundaries.md)
+  [architecture-boundaries.md](docs/architecture-boundaries.md), and for code
+  in one app also
+  [architecture-boundaries-server.md](docs/architecture-boundaries-server.md)
+  or [architecture-boundaries-client.md](docs/architecture-boundaries-client.md)
 - **Writing or changing code**:
   [coding-guidelines.md](docs/coding-guidelines.md)
 - **Schema, queries, PostgreSQL, migrations**:
   [architecture-persistence.md](docs/architecture-persistence.md)
 - **Libraries, scans, blob store, versions, file access**:
   [architecture-storage.md](docs/architecture-storage.md)
+- **Accounts, login, sessions, guards, hosting**:
+  [architecture-security.md](docs/architecture-security.md)
+- **Writing or changing tests**:
+  [architecture-testing.md](docs/architecture-testing.md)
 - **Angular code in the client**:
   [architecture-angular.md](docs/architecture-angular.md)
 - **Working in a domain** (its terms, rules and data): its doc in
   [docs/domains/](docs/domains/README.md), if there is one
+- **Building or changing a feature** (what a user can do): its use case in
+  [docs/use-cases/](docs/use-cases/README.md)
 - **Building or changing a screen**: its spec in
   [docs/screens/](docs/screens/README.md), if there is one
 
@@ -37,7 +46,18 @@ change only with the user's agreement.
 
 <!-- TODO: list the scripts once the workspace is scaffolded. -->
 
-Never invent scripts; use only those defined in the project's build files.
+Run from the repository root, inside the dev container (`.devcontainer/`):
+
+- `npm start`: client dev server on port 4300, forwards `/api` to the server
+- `npm run start:server`: server in watch mode on port 3000
+- `npm run build`: build all workspaces
+- `npm test`: run all unit tests once
+- `npm run lint`: lint all workspaces (ESLint in the client, oxlint in the
+  server)
+- `npm run format`: format all files; `npm run format:check` only checks
+- `npm run <script> -w @slicory/client`: a single workspace's script
+
+Never invent scripts; use only those defined in the `package.json` files.
 
 ## Workflow
 

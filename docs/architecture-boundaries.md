@@ -1,7 +1,10 @@
 # Architecture: boundaries
 
 Rules for the repository layout, domains, public APIs and shared code. They
-apply to the client, the server and `libs/`.
+apply to the client, the server and `libs/`. The layers inside a domain and
+the app level of each app are in
+[architecture-boundaries-server.md](architecture-boundaries-server.md) and
+[architecture-boundaries-client.md](architecture-boundaries-client.md).
 
 ## Client and server
 
@@ -14,15 +17,27 @@ _(derived from [ADR-0005](adr/0005-client-server-model.md))_
 ## Repository layout
 
 - `apps/client` is the Angular app, `apps/server` the NestJS app,
-  `libs/domain` the shared domain code (`@slicory/domain`). They are npm
+  `libs/domain` the shared domain code (`@slicory/domain`), `libs/protocol`
+  the API schemas (`@slicory/protocol`). They are npm
   workspaces of one repository.
 - Apps never import from each other.
 - Apps may depend on libs; libs never depend on apps.
 
-_(derived from [ADR-0010](adr/0010-monorepo-with-shared-domain-code.md))_
+_(derived from [ADR-0010](adr/0010-monorepo-with-shared-domain-code.md),
+[ADR-0014](adr/0014-api-protocol-with-shared-zod-schemas.md))_
 
 ## Domains
 
+- `users`: accounts, their roles and stored password hashes.
+- `auth`: everything that works with passwords, the initial setup, login,
+  sessions and the global guard.
+- `instance`: the state of the installation as a whole, such as health.
+- `storage`: libraries (adding, mode, reachability), reading and writing
+  their files, and the blob store. It knows where files are, not what they
+  mean.
+- `printables`: the 3D models: scanning and recognizing, categories, models,
+  variants, versions and the user's corrections. It is not named `models`,
+  since the folder `models/` in every domain holds its types and rules.
 - Domains live in `apps/client/src/app/domains/<domain>/`,
   `apps/server/src/domains/<domain>/` and `libs/domain/<domain>/`, with the
   same name everywhere.
@@ -34,10 +49,21 @@ _(derived from [ADR-0010](adr/0010-monorepo-with-shared-domain-code.md))_
 - A domain never imports from a domain it may not depend on. To react to
   something that happens there, it listens to an event.
 
-No domains are defined yet. A new domain and its allowed dependencies are
-added to this section when it is created.
+New domains are created only when the user asks for them; they and their
+allowed dependencies are then added to this guide.
 
 _(derived from [ADR-0011](adr/0011-domain-slicing.md))_
+
+## Domain dependencies
+
+- `auth` depends only on `users`.
+- `printables` depends only on `storage`.
+- `users`, `instance` and `storage` depend on no other domain.
+- No domain imports from `auth` to protect its endpoints; the decorators live
+  in `apps/server/src/shared/auth/`.
+
+_(derived from [ADR-0011](adr/0011-domain-slicing.md),
+[ADR-0019](adr/0019-authorization.md))_
 
 ## Public API
 
@@ -52,9 +78,11 @@ _(derived from [ADR-0011](adr/0011-domain-slicing.md))_
 ## Shared code
 
 - Cross-cutting code without business logic lives in `shared`.
-- Shared code never imports from a domain.
+- Shared code never imports from a domain. Its only knowledge of domains are
+  the events in `apps/server/src/shared/events/`.
 
-_(derived from [ADR-0011](adr/0011-domain-slicing.md))_
+_(derived from [ADR-0011](adr/0011-domain-slicing.md),
+[ADR-0015](adr/0015-in-process-events-between-domains.md))_
 
 ## Shared domain code
 
@@ -71,3 +99,19 @@ _(derived from [ADR-0011](adr/0011-domain-slicing.md))_
 - Drizzle table definitions and row types never leave the server.
 
 _(derived from [ADR-0010](adr/0010-monorepo-with-shared-domain-code.md))_
+
+## API protocol
+
+- Request and response shapes of the JSON API are Zod schemas in
+  `libs/protocol/<domain>/`, published as `@slicory/protocol/<domain>`.
+  Never declare them by hand in an app.
+- `libs/protocol` depends only on `zod` and `@slicory/domain`.
+- Name each schema `<shape>Schema` and export its inferred type as
+  `<Shape>`, e.g. `addLibraryRequestSchema` and `AddLibraryRequest`.
+- The server validates every request and serializes every JSON response
+  through its schema.
+- File contents are streamed and are not part of the protocol.
+- Only entry points on the server and `infrastructure/` on the client import
+  `@slicory/protocol`.
+
+_(derived from [ADR-0014](adr/0014-api-protocol-with-shared-zod-schemas.md))_
