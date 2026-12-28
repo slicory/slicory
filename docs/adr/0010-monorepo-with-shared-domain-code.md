@@ -9,10 +9,10 @@ The client is written in Angular
 ([ADR-0007](0007-angular-as-client-framework.md)) and the server in NestJS
 ([ADR-0006](0006-nestjs-as-backend-framework.md)). Both use TypeScript.
 
-Both sides work with the same concepts: a library, a model, its versions,
+Both sides work with the same concepts: a library, a model, its variants,
 the files in a version and the metadata read from them. Several rules are
 needed on both sides as well, for example which file types count as 3D
-files, how two versions of a model differ, or how filament usage is summed
+files, how two versions of a variant differ, or how filament usage is summed
 up. If each side defines these types and rules on its own, they drift
 apart: a field is renamed on one side only, or a bug is fixed in one place
 but not the other.

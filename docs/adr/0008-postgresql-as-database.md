@@ -8,14 +8,15 @@
 Slicory keeps its index and the metadata of the version history in a
 database; file contents live in the blob store
 ([ADR-0003](0003-internal-versioning.md)). The core of the data is a chain
-of references: a library has models, a model has versions, a version has
-file entries, and each file entry points to a content by its hash.
-Contents are shared by many versions, across models and libraries.
+of references: a library has models, a model has variants, a variant has
+versions, a version has file entries, and each file entry points to a
+content by its hash. Contents are shared by many versions, across models
+and libraries.
 
 Slicory's promise is that no version gets lost. A file entry must never
 point to a content that is not stored, and a content must not be removed
 while a version still needs it. Creating a version writes the version, its
-file entries, new contents and the model's current version at once.
+file entries, new contents and the variant's current version at once.
 
 Next to this core come data with a less fixed shape: tags, metadata read
 from 3MF and G-code files (which differ by slicer), filament usage and
@@ -26,8 +27,8 @@ search by them.
 
 Slicory uses PostgreSQL as its only database.
 
-- The core (libraries, models, versions, file entries, contents) is
-  modeled relationally, with foreign keys and unique constraints.
+- The core (libraries, models, variants, versions, file entries,
+  contents) is modeled relationally, with foreign keys and unique constraints.
 - Data whose shape differs by source, such as metadata read from files, is
   stored as `JSONB` next to the relational columns.
 - Images and other files are never stored in the database; they live in

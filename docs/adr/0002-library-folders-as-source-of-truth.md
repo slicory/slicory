@@ -42,9 +42,11 @@ rename or reorganize the user's files.
 - Changes Slicory cannot track reliably (moved or renamed category
   folders, large reorganizations) are resolved by a **re-index** of a
   library that the user starts, as in Jellyfin.
-- Slicory writes into libraries only for two purposes: a marker file per
-  model folder ([ADR-0004](0004-models-are-folders.md)) and restoring an
-  older version ([ADR-0003](0003-internal-versioning.md)).
+- Slicory writes into libraries only for two purposes: marker files that
+  identify models and variants ([ADR-0004](0004-models-are-folders.md)) and
+  restoring an older version ([ADR-0003](0003-internal-versioning.md)).
+  Into read-only libraries it never writes
+  ([ADR-0012](0012-read-only-libraries.md)).
 
 ### Alternatives considered
 

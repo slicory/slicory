@@ -19,22 +19,25 @@ contents can need as much space as the libraries themselves.
 
 ## Decision
 
-Slicory keeps the history of every model itself, split into metadata and
+Slicory keeps the history of every variant of a model
+([ADR-0004](0004-models-are-folders.md)) itself, split into metadata and
 contents.
 
-- **Metadata** lives in Slicory's database: the versions of each model,
-  the relative path, hash and size of each file in a version, and when,
-  how and with which name or note a version was created.
+- **Metadata** lives in Slicory's database: the versions of each
+  variant, the relative path, hash and size of each file in a version, and
+  when, how and with which name or note a version was created.
 - **Contents** live in a **blob store**, one per installation, separate
   from the libraries. It is configured as either a file system path or an
   S3 bucket, like a library.
 - The blob store is **content-addressed**: each file content is stored
-  once, under its SHA-256 hash. Identical contents in different models,
+  once, under its SHA-256 hash. Identical contents in different variants,
   versions or libraries are stored only once.
-- A **version** is an immutable snapshot of one model.
-- When a model is indexed for the first time, its current files become
+- A **version** is an immutable snapshot of one variant. Variants of
+  a model have separate histories, so restoring one leaves the others as
+  they are.
+- When a variant is indexed for the first time, its current files become
   **version 1**, and their contents are copied into the blob store.
-- A new version is created **automatically** when the files of a model
+- A new version is created **automatically** when the files of a variant
   have changed and the changes have settled for a short time, so that one
   save in a tool that writes several files yields one version. Users can
   also create a version **manually** and give it a name or a note.
@@ -42,7 +45,9 @@ contents.
   ETag) serve only as a quick check whether hashing is needed.
 - **Restoring** a version writes its files back into the library. The
   current state becomes a version first, so restoring never loses data.
-- A model deleted from the library keeps its history.
+  In read-only libraries, versions can only be downloaded
+  ([ADR-0012](0012-read-only-libraries.md)).
+- A variant deleted from the library keeps its history.
 - Where a library and the blob store share a file system that supports
   copy-on-write clones (btrfs, XFS, ZFS, ReFS, APFS), the blob store uses
   them instead of full copies.
@@ -69,12 +74,15 @@ left to later decisions.
 - **Git or Git LFS in the library folder:** puts a repository into the
   user's folders and handles large binary files poorly. Rejected.
 - **File system snapshots** (btrfs, ZFS): depend on the file system,
-  version whole volumes instead of single models and cannot carry names or
+  version whole volumes instead of single variants and cannot carry names or
   notes. Rejected.
+- **One history per model**, covering all its variants: one timeline, but
+  restoring one variant would also reset the others, and grouping variants
+  later would mean merging histories. Rejected.
 
 ## Consequences
 
-- Any version of a model can be restored, independent of what happened in
+- Any version of a variant can be restored, independent of what happened in
   the library since.
 - The database stays small; the large data lives in storage suited for
   it, chosen per installation.

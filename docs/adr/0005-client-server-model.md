@@ -6,7 +6,7 @@
 ## Context
 
 Slicory scans libraries on file systems and in S3, hashes and copies large
-files and keeps the history of every model
+files and keeps the history of every variant of a model
 ([ADR-0002](0002-library-folders-as-source-of-truth.md),
 [ADR-0003](0003-internal-versioning.md)). This work needs access to the
 libraries, the blob store and the database, and it has to run
