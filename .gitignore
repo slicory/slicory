@@ -24,3 +24,7 @@ coverage/
 # System files
 .DS_Store
 Thumbs.db
+
+# Angular cache and TypeScript build info
+.angular/
+*.tsbuildinfo

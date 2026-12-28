@@ -1,0 +1,17 @@
+{
+  "$schema": "../../node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "vitest"],
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/no-floating-promises": "error",
+    "typescript/only-throw-error": "error",
+    "max-params": ["error", 3],
+    "max-depth": ["error", 2],
+    "no-param-reassign": ["error", { "props": true }],
+    "import/no-default-export": "error",
+    "unicorn/filename-case": ["error", { "case": "kebabCase" }]
+  },
+  "env": {
+    "node": true
+  }
+}
