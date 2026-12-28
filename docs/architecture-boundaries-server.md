@@ -19,11 +19,10 @@ and `libs/` are in [architecture-boundaries.md](architecture-boundaries.md).
 - `ports/` holds only abstract classes without behavior; each is the
   interface and the injection token. Ports depend only on `models/` and
   `@slicory/domain`.
-- Ports name no technology: no tables, buckets or mounted paths. Don't cut
-  them to fit a single use case.
-- What must be stored together runs in the general transaction port in
-  `apps/server/src/shared/`, opened by the use case. The port knows no use
-  case and no domain; its implementation lives in `platform/`.
+- Ports name no technology: no tables, buckets or mounted paths. Keep them
+  general; don't cut them to fit a single use case.
+- What must be stored together is one method of a port. The transaction is
+  opened in its implementation in `infrastructure/`, never in a feature.
 - File contents pass through ports as streams, never as whole buffers.
 - `infrastructure/` holds only implementations of ports and what they need,
   such as table definitions and mappers.

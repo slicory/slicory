@@ -59,10 +59,9 @@ any time, and scans find every change again
 
 - Domains stay free of cycles, and the kind of an event is visible where it
   is published.
-- A synchronous event published inside a transaction
-  ([ADR-0013](0013-layers-within-a-domain.md)) includes what its listeners
-  store in the database. Other effects, such as changed files, are not undone
-  if a later step fails, so listeners must be safe to run again.
+- A synchronous event runs outside the publisher's transaction. If a later
+  step fails, listeners may have done their work already; they must be safe
+  to run again.
 - Side effects can be lost when the server stops.
 - `shared/events/` names things of the domains although it holds no business
   logic; this is the one exception for shared code.

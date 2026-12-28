@@ -71,11 +71,10 @@ features ──▶ ports ◀── infrastructure
   interface and the injection token.
 - A port speaks the language of the domain, not of a technology: it knows
   no tables, buckets or mounted paths.
-- **Transactions are a port of their own**, shared by all domains in
-  `apps/server/src/shared/`. It is general: it runs the work it is given and
-  makes sure that everything stored by it is kept together or not at all. It
-  knows no use case and no domain. The use case decides what belongs
-  together; the ports it calls inside take part without being told.
+- A port is general and does not depend on a use case, so that several
+  features can use it, and other domains through `api/`. It may offer methods
+  that store several things together or not at all; the transaction for that
+  stays inside its implementation.
 - File contents pass through ports as streams, never as whole buffers.
 - **Infrastructure** implements ports. Where the technology is a setting of
   the data, as with a library on a file system or in S3, the implementation
@@ -132,9 +131,8 @@ Endpoints always belong to a domain.
 - **Ports only where there are two technologies:** saves a class for the
   database, but use cases would mix two styles, and testing them would still
   need PostgreSQL. Rejected.
-- **One port method for everything that is stored together**: no transactions
-  in use cases, but ports are then cut to fit single use cases, and nothing
-  can be stored together across ports. Rejected.
+- **Transactions opened by use cases**, through a port of their own: can span
+  several ports, but use cases then have to remember them. Rejected.
 - **`application/` and `adapters/` on the server:** textbook hexagonal
   naming, but splits a use case and its entry point into separate trees.
   Rejected.
@@ -154,11 +152,7 @@ Endpoints always belong to a domain.
   user starts it.
 - Each port costs an abstract class and a binding, even with one
   implementation.
-- Ports stay small and independent of use cases, and one use case can store
-  through several of them at once.
-- A use case that forgets the transaction can leave half of its work behind;
-  reviews and integration tests have to catch this.
-- Transactions cover only the database, not files in libraries or in the
-  blob store.
+- Use cases can't forget a transaction, but can't store through several ports
+  in one either.
 - What a tool can check of these rules is checked by one
   ([ADR-0021](0021-architecture-tests-with-sheriff-and-archunitts.md)).
