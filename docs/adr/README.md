@@ -20,3 +20,5 @@ update the guide.
 | 0007 | [Angular as client framework](0007-angular-as-client-framework.md)     | Proposed |
 | 0008 | [PostgreSQL as database](0008-postgresql-as-database.md)               | Proposed |
 | 0009 | [Drizzle for data access](0009-drizzle-for-data-access.md)             | Proposed |
+| 0010 | [Monorepo with shared domain code](0010-monorepo-with-shared-domain-code.md) | Proposed |
+| 0011 | [Slice client and server by domain](0011-domain-slicing.md)           | Proposed |
